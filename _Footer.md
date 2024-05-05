@@ -1,1 +1,1 @@
-© YEAR Miłosz Maculewicz. All rights reserved.
+© 2024 Miłosz Maculewicz. All rights reserved.
