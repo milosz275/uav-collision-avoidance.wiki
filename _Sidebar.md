@@ -3,5 +3,6 @@
 - [Code of Conduct](Code-of-Conduct)
 - [Contributing](Contributing)
 - [Simulation Data](Simulation-Data)
+- [Path visualization](Path-Visual)
 - [FAQ](FAQ)
 - [Contact](Contact)
