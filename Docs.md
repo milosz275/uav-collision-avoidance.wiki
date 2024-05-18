@@ -47,7 +47,7 @@ The primary class responsible for conducting simulations. It can operate in two 
 
 The `Simulation` class is responsible for generating test cases, conducting series of tests, creating and exporting data sets, as well as plotting the paths of UAVs. Derived Simulation- classes are created within the object of this class using composition.
 
-#### Attributes:
+#### Properties:
 - `simulation_id`: Identifier of the simulation.
 - `hash`: Unique hash string for the simulation.
 - `headless`: Flag representing if the simulation does not contain user interface.
@@ -59,7 +59,27 @@ The `Simulation` class is responsible for generating test cases, conducting seri
 - `simulation_data`: Contains simulation data structure if loaded from file.
 
 #### Methods:
-- `__init__(self, id, initial_position)`: Initializes a new simulation instance without initializing state and aircrafts.
+- `__init__(headless : bool, tests : bool, simulation_time : int) -> None`: Initializes a new simulation instance without initializing state and aircrafts.
+- `obtain_simulation_id() -> int`: Obtains identifier for the simulation.
+- `obtain_simulation_hash() -> str`: Obtains unique hash for the simulation.
+- `run() -> None`: Starts appropriate type of simulation.
+- `run_gui(avoid_collisions : bool, load_latest_data_file : bool) -> None`: Explicitly runs simulation with graphical user interface (GUI).
+- `run_headless(avoid_collisions : bool, aircrafts : List[Aircraft], test_index : int, aircraft_angle : float) -> SimulationData`: Explicitly runs simulation headlessly. Returns simulation data structure for perfoming checks.
+- `generate_test_aircrafts() -> List[Tuple[List[Aircraft], float]]`: Generates random list of lists of Aircrafts (paired with start angle between them) ready to be iterated through and used in test simulation.
+- `generate_consistent_list_of_aircraft_lists() -> List[Tuple[List[Aircraft], float]]`: Returns predefined set of aircrafts
+- `run_tests(begin_with_default_set : bool, test_number : int)`: Runs headless simulation sequentially using test cases generation. Exports simulation data.
+- `load_latest_simulation_data_file() -> bool`: Tries to load the latest found data file (can be overridden with using simulation.csv file name). Returns true if successful.
+- `load_simulation_data_from_file(file_path : str, test_id : int, avoid_collisions : bool) -> bool`: Tries to load data file of the given name. Returns true if successful.
+- `stop()`: Stops running simulation by trying to use appropriate stop method.
+- `stop_realtime_simulation() -> None`: Stops simulation that was running real-time (with GUI).
+- `stop_headless_simulation() -> None`: Stops simulation that was running headless (no GUI).
+- `add_aircraft(aircraft : Aircraft) -> None`: Appends given aircraft to initialized aircraft list.
+- `remove_aircraft(aircraft : Aircraft) -> None`: Tries to remove given aircraft from aircraft list.
+- `setup_aircrafts(self, aircrafts : List[Aircraft]) -> None`: Initializes new aircraft list using given aircraft list.
+- `setup_debug_aircrafts(self, test_case : int) -> None`: Overriddes aircraft list with predefined aircraft set.
+- `import_simulation_data(data : SimulationData) -> None`: Attempts to load simulation data from given data structure.
+- `check_simulation_data_correctness() -> bool`: Runs check of current simulation state with loaded, expected simulation data. Returns true if correct.
+- `export_visited_locations(simulation_data : SimulationData, test_index : int)`: Exports locations marked as visited from aircrafts' FCCs. Attempts to create visual representations of aircraft paths.
 
 ---
 
