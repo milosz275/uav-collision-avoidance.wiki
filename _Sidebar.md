@@ -1,6 +1,5 @@
 - [Home](Home)
 - [Getting Started](Getting-Started)
-- [Documentation](Docs)
 - [Code of Conduct](Code-of-Conduct)
 - [Contributing](Contributing)
 - [Simulation Data](Simulation-Data)
